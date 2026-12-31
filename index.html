@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPPL — Gully ka apna IPL</title>
+<meta name="description" content="IPPL gully cricket: scores, caps, squad aur toss.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a href="#top" class="brand">IPPL</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#caps">Caps</a><a href="#journey">Pichhle matches</a><a href="#matchcenter">Scorecard</a><a href="#squad">Squad</a><a href="#records">Records</a><a href="#toss">Toss</a><a href="#rules">Gully rules</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <svg class="lines" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150C200 120 260 260 420 200S640 20 760 90 700 330 560 300 500 120 700 100 930 260 1050 130 1150 90 1200 110"/><path d="M0 520C160 500 240 620 360 470S560 360 520 490 330 560 380 440 500 360 540 370M1200 500C1000 520 960 380 820 400S660 520 760 590M1200 250C1080 180 1060 420 960 470S800 560 740 600"/></svg>
+  <div class="hero-meta"><div>Roz shaam<br>7:40 PM IST</div></div>
+  <h1>IPPL</h1>
+  <div class="facts"><span>2 teams, 1 tapeball</span><a class="btn" href="#matchcenter">Scorecard dekho</a><span>Home Gully Ground</span></div>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 260 240"><g fill="#8a4b22"><rect x="72" y="42" width="14" height="190" rx="6"/><rect x="123" y="42" width="14" height="190" rx="6"/><rect x="174" y="42" width="14" height="190" rx="6"/><rect x="72" y="31" width="63" height="9" rx="4"/><rect x="125" y="31" width="63" height="9" rx="4"/></g>
+<defs><radialGradient id="g" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff6a55"/><stop offset="1" stop-color="#7d1520"/></radialGradient><clipPath id="c"><circle cx="130" cy="152" r="70"/></clipPath></defs>
+<g class="ball"><circle cx="130" cy="152" r="70" fill="url(#g)"/><g clip-path="url(#c)" fill="none"><path d="M40 178C90 142 162 122 222 130" stroke="#fff4da" stroke-width="28"/><path d="M40 171C90 135 162 115 222 123" stroke="#f0c24e" stroke-width="4"/></g></g></svg></div>
+  <div class="band">
+    <div class="next">
+      <p id="countdownCaption">Agla match</p>
+      <div class="cd"><div class="cd-days"><b id="cdDays">00</b><span>days</span></div><div><b id="cdHours">--</b><span>hrs</span></div><div><b id="cdMins">--</b><span>min</span></div><div><b id="cdSecs">--</b><span>sec</span></div></div>
+    </div>
+    <div class="last" id="lastResult"></div>
+  </div>
+</section>
+
+<section class="wrap" id="caps">
+  <h2>Season ke baadshah</h2>
+  <div class="cap-banner" id="capWinnersBanner"></div>
+</section>
+
+<section class="tunnel" id="journey" aria-label="Pichhle matches">
+  <div class="stick"><canvas id="gully"></canvas><div class="time" id="timeline"></div><div id="cards"></div><p class="hint">Scroll karo, gully mein aage badho</p></div>
+</section>
+
+<section class="wrap" id="matchcenter">
+  <h2>Match center</h2>
+  <label class="pick">Match chuno <select id="matchSelect"></select></label>
+  <div class="winner-banner" id="winnerBanner"></div>
+  <div class="mom-banner" id="momBadge"></div>
+  <div class="panel scroll"><table><thead><tr><th>Player</th><th>Runs (balls)</th><th>SR</th><th>Wkts/Ov</th><th>Runs given</th><th>Econ</th><th>Fielding</th></tr></thead><tbody id="scorecardBody"></tbody></table></div>
+  <details><summary>Man of the Match ke points</summary>
+    <div class="panel scroll"><table><thead><tr><th>Player</th><th>Base</th><th>Bat bonus</th><th>Bat minus</th><th>Bowl bonus</th><th>Bowl minus</th><th>Fielding</th><th>Total</th></tr></thead><tbody id="pointsBody"></tbody></table></div>
+  </details>
+  <details><summary>Player reports</summary><ul class="reports" id="reportsList"></ul></details>
+</section>
+
+<section class="dark" id="season">
+  <div class="wrap">
+    <h2>Season race</h2>
+    <div class="two">
+      <div><h3>Runs</h3><table class="race"><tbody id="seasonBattingBody"></tbody></table></div>
+      <div><h3>Wickets</h3><table class="race"><tbody id="seasonBowlingBody"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="squad">
+  <h2>Dono teams</h2>
+  <div class="two" id="teamsGrid"></div>
+  <h2>Poora squad</h2>
+  <div class="squad" id="squadGrid"></div>
+</section>
+
+<section class="wrap" id="records">
+  <h2>Purane matches</h2>
+  <label class="pick">Date chuno <select id="recordsSelect"></select></label>
+  <ul class="records" id="recordsList"></ul>
+  <p id="recordsEmpty" style="display:none">Abhi koi match record nahi hai.</p>
+  <button class="btn" id="moreRecords">Saare matches dikhao</button>
+</section>
+
+<section class="dark toss" id="toss">
+  <h2>Toss time</h2>
+  <div class="coin" id="coin"><div class="face">H</div><div class="face tails">T</div></div>
+  <button class="btn gold" id="tossBtn">Sikka uchalo</button>
+  <p id="tossResult" aria-live="polite">&nbsp;</p>
+</section>
+
+<section class="wrap" id="rules">
+  <h2>Gully ke rules</h2>
+  <ol class="rules"><li class="rule"><b>1</b><p>Blue ghar mein ball jaaye — out.</p></li><li class="rule"><b>2</b><p>Baaki gharon mein ball jaaye — 2 run.</p></li><li class="rule"><b>3</b><p>Ball naali mein gayi — 2 run.</p></li><li class="rule"><b>4</b><p>Bhaiya ke ramp se ball cross ho jaaye — boundary.</p></li></ol>
+</section>
+
+<footer>
+  <p class="giant">IPPL</p>
+  <a class="btn gold" href="https://chat.whatsapp.com/Jui4usYF5fk5azBTB56OIB?s=sh&p=a&ilr=0" target="_blank" rel="noopener">WhatsApp group join karo</a>
+</footer>
+
+<script src="matches-data.js"></script>
+<script src="stats-shared.js"></script>
+<script src="records.js"></script>
+<script src="script.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>
